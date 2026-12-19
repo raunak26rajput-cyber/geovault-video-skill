@@ -1,5 +1,30 @@
 # GeoVault Maps — Video Skill + Full Guide
 
+## ⚡ AI AGENT: PEHLE YE PADHO — VIDEO RENDER KARNA HAI, SIRF TOPICS NAHI LIKHNE
+
+Tumhara kaam **asal .mp4 video banana** hai. Sirf topics.json likhkar rukna FAIL hai.
+
+**Ek command me sab hota hai** (deps auto-install + render):
+
+    bash run.sh
+
+Ye `builder/topics.json` ke pehle topic ka video banata hai.
+Output: `builder/output/videoNN.mp4` + `videoNN-small.mp4` + thumbnail + metadata json.
+
+Naya topic banana ho to `builder/topics.json` me nayi entry jodo (schema neeche /
+`examples/topics.json` me ready example hai), phir `bash run.sh <id>` chalao.
+
+**Internet nahi hai sandbox me?** Phir bhi render chalega:
+- Photos na milein to builder bright placeholder image use karega (warning print hoga).
+- edge-tts fail ho to silent voice fallback lagega (warning print hoga) —
+  video ban jayega, lekin asal Christopher voice ke liye internet wale
+  machine par dobara chalana hoga. User ko ye saaf batao, chhupao mat.
+- Map (world.geojson) aur font repo me bundled hain, kuch download nahi chahiye.
+
+Sirf ffmpeg + python3 machine par hona chahiye; baaki sab run.sh khud karega.
+
+---
+
 Ye repo GeoVault Maps (@GeoVaultDaily) YouTube channel ke daily mapping Shorts banane ki
 poori skill aur guide hai. Kisi bhi AI coding agent ko ye repo de do — wo isi style me
 video bana dega.
@@ -45,16 +70,19 @@ video bana dega.
 
 `builder/builder.py` asal production builder hai.
 
-Requirements: Python 3, `numpy`, `Pillow`, `ffmpeg`, `edge-tts`
-(`pip install numpy Pillow edge-tts`).
+Sabse asaan: repo root se `bash run.sh <id>` — venv + deps (numpy, Pillow,
+edge-tts) auto-install, phir render. Sirf ffmpeg + python3 pehle se chahiye.
 
-1. `topics.json` banao — har video ek entry: id, topic, hook, hook_card, outro,
-   5 places (country, lon, lat, title, sub, fact, caps, voice line, image search),
-   yt_title, description, tags. Example `examples/example-metadata.json` dekho.
-2. Chalao: `python3 builder.py <id>` — video `queue/video<id>.mp4` me banega,
-   thumbnail aur metadata saath me.
-3. Chat copy: `ffmpeg -i video.mp4 -crf 28 -maxrate 800k -b:a 96k small.mp4`
-   (~5-6 MB).
+Manual tareeqa: `pip install -r requirements.txt` phir
+`python3 builder/builder.py <id>`.
+
+1. `builder/topics.json` me entry banao — id, topic, head1, head2, thumb1,
+   thumb2, hook, hook_card, outro, 5 places (country, lon, lat, title, sub,
+   fact, caps, voice, search), yt_title, description, tags.
+   Ready example: `examples/topics.json` (wahi builder/topics.json me bhi hai).
+2. Chalao: `bash run.sh <id>` — video `builder/output/video<id>.mp4` me banega,
+   saath me `video<id>-small.mp4` (chat copy), thumbnail aur metadata json.
+3. Output folder badalna ho to `GEOVAULT_OUT=/path bash run.sh <id>`.
 
 ## QC — delivery se pehle LAZMI check
 
@@ -79,5 +107,8 @@ Requirements: Python 3, `numpy`, `Pillow`, `ffmpeg`, `edge-tts`
 
 - `SKILL.md` — AI agent ke liye ek-page instruction (pehle ye padho).
 - `skills/` — asal skill files jinse ye style bana hai.
-- `builder/builder.py` — production builder code.
-- `examples/` — example metadata.
+- `run.sh` — one-command setup + render (AI agent yahi chalaye).
+- `builder/builder.py` — production builder code (portable, offline fallback ke saath).
+- `builder/topics.json` — ready-to-render example topic.
+- `builder/world.geojson`, `builder/assets/` — bundled map + font.
+- `examples/` — example topics + metadata.

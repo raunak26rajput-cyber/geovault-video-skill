@@ -1,7 +1,18 @@
 # SKILL: GeoVault Mapping Short Banana
 
 Tum ek AI coding agent ho. Is repo ko padhkar GeoVault Maps style ka ek
-YouTube Short banao. README.md me poori guide hai — pehle wo padho.
+YouTube Short **render** karo — sirf topics/script likhna kaafi NAHI hai,
+asal .mp4 file deliver karni hai. README.md me poori guide hai — pehle wo padho.
+
+## Render kaise karein (ek command)
+
+    bash run.sh <id>
+
+Deps auto-install hote hain, video `builder/output/` me banta hai.
+Internet na ho to bhi render hoga (placeholder photo + silent voice fallback,
+warning print hoga) — user ko batao ki asal voice/photos ke liye internet
+par dobara chalana hoga. "Sandbox me nahi ban sakta" bolkar rukna galat hai:
+pehle `bash run.sh` chala kar dekho.
 
 ## Order
 
@@ -10,7 +21,7 @@ YouTube Short banao. README.md me poori guide hai — pehle wo padho.
 3. Script: hook (pehle 2 sec, specific fact) + 5 voice lines + outro question.
    Kul narration 45-60 second me aana chahiye (Christopher voice +18% par
    lagbhag 150-170 shabd).
-4. `builder/builder.py` use karke video banao, ya usi spec par apna builder likho:
+4. `bash run.sh <id>` se video render karo (builder spec yahi hai):
    - 1080x1920, full-screen, black bars nahi, bright look
    - Bright satellite map zoom + red pin har place par
    - Real licence-free photos (Wikimedia Commons), slow Ken Burns 3-4s each
